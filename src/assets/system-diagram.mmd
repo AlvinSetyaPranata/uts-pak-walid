@@ -1,0 +1,30 @@
+graph TD
+    A[User Interface] --> B{Input Data}
+    B --> C[Suhu]
+    B --> D[Intensitas Cahaya]
+    B --> E[Kelembapan Udara]
+    A --> F[Prediksi Kelembapan Tanah]
+    
+    subgraph "Frontend"
+        A
+        B
+        C
+        D
+        E
+        F
+    end
+    
+    subgraph "Backend Simulation"
+        G[Machine Learning Model]
+        H[Pickle Files]
+        I[Random Forest/KNN]
+    end
+    
+    F --> G
+    H --> G
+    I --> G
+    
+    style A fill:#e1f5fe
+    style F fill:#e8f5e8
+    style G fill:#fff3e0
+    style H fill:#fce4ec
